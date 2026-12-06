@@ -71,6 +71,10 @@ const router = createRouter({
       component: () => import('@/pages/parent/ParentDashboard.vue'),
       meta: { roles: ['PARENT_GUARDIAN'] as UserRole[] },
     },
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: '/login',
+    },
   ],
 })
 
