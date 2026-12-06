@@ -598,3 +598,35 @@ def test_offline_sync_idempotency_and_concurrent_scans(client, db_session):
     assert codes.count(200) == 1
     assert codes.count(409) == 3
 
+
+def test_kiosk_device_token_scan_without_user_session(client, db_session):
+    ctx = _setup_school(db_session)
+    dev_tok = generate_random_token(24)
+    db_session.add(
+        AuthorizedDevice(
+            device_name="Home Kiosk Scanner",
+            device_type="GATE_KIOSK",
+            device_token_hash=hash_token(dev_tok),
+            status=DeviceStatus.ACTIVE,
+        )
+    )
+    db_session.commit()
+
+    # Unauthenticated scan without device token rejected
+    assert (
+        client.post(
+            "/api/v1/gate-attendance/scan",
+            json={"qr_payload": ctx["tok1"], "event_type": "TIME_IN"},
+        ).status_code
+        == 401
+    )
+
+    # Kiosk scan with valid X-Device-Token succeeds
+    kiosk_resp = client.post(
+        "/api/v1/gate-attendance/scan",
+        headers={"X-Device-Token": dev_tok},
+        json={"qr_payload": ctx["tok1"], "event_type": "TIME_IN"},
+    )
+    assert kiosk_resp.status_code == 200
+    assert kiosk_resp.json()["student_number"] == "2026-0001"
+

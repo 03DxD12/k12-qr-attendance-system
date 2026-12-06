@@ -1,14 +1,19 @@
 from datetime import date, datetime
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.permissions import get_optional_authorized_device, require_gate_personnel
+from app.core.permissions import (
+    _extract_token,
+    get_optional_authorized_device,
+    require_gate_personnel,
+)
+from app.core.security import decode_access_token
 from app.models.attendance import AttendanceEvent, DailyAttendanceSummary
-from app.models.enums import AttendanceStatus, EnrollmentStatus, GateEventType
+from app.models.enums import AccountStatus, AttendanceStatus, EnrollmentStatus, GateEventType, UserRole
 from app.models.school import Enrollment
 from app.models.user import AuthorizedDevice, Student, User
 from app.services.attendance_engine import school_today
@@ -84,18 +89,48 @@ def _build_scan_response(
     )
 
 
+def _resolve_gate_actor(
+    request: Request,
+    authorization: Optional[str] = Header(default=None),
+    device: Optional[AuthorizedDevice] = Depends(get_optional_authorized_device),
+    db: Session = Depends(get_db),
+) -> tuple[Optional[User], Optional[AuthorizedDevice]]:
+    token = _extract_token(request, authorization)
+    if token:
+        payload = decode_access_token(token)
+        if payload and "sub" in payload:
+            user = db.get(User, int(payload["sub"]))
+            if user and user.status == AccountStatus.ACTIVE:
+                if user.role not in (
+                    UserRole.SUPER_ADMIN,
+                    UserRole.SCHOOL_ADMIN,
+                    UserRole.ATTENDANCE_PERSONNEL,
+                ):
+                    raise HTTPException(
+                        status_code=status.HTTP_403_FORBIDDEN,
+                        detail="Insufficient permissions for gate scanning",
+                    )
+                return user, device
+    if device is not None:
+        return None, device
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Sign in as Gate Personnel or provide an Authorized Device Token",
+    )
+
+
 @router.post("/scan", response_model=GateScanResponse)
 def scan_qr_at_gate(
     payload: GateScanRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_gate_personnel),
-    device: Optional[AuthorizedDevice] = Depends(get_optional_authorized_device),
+    actor: tuple[Optional[User], Optional[AuthorizedDevice]] = Depends(_resolve_gate_actor),
 ) -> GateScanResponse:
+    current_user, device = actor
     student, evt, summary = scan_gate_qr(
         db,
         qr_payload=payload.qr_payload,
         event_type=payload.event_type,
-        recorded_by_user_id=current_user.id,
+        recorded_by_user_id=current_user.id if current_user else None,
         device=device,
         device_timestamp=payload.device_timestamp,
         client_event_id=payload.client_event_id,

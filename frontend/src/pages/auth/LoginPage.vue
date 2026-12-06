@@ -137,11 +137,16 @@ async function handleSubmit() {
           </button>
         </form>
 
-        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+        <div class="mt-6 pt-5 border-t border-slate-100 text-center space-y-2">
           <p class="text-xs text-[#525c57]">
             New student, teacher, or guardian?
             <router-link to="/register" class="font-semibold text-[#0f5c4d] hover:text-[#0b463b]">
               Create an account
+            </router-link>
+          </p>
+          <p class="text-xs">
+            <router-link to="/" class="text-[#525c57] hover:text-[#141917]">
+              Back to Home &amp; Gate Scanner
             </router-link>
           </p>
         </div>

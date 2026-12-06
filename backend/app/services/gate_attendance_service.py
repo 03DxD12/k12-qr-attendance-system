@@ -215,7 +215,7 @@ def scan_gate_qr(
     *,
     qr_payload: str,
     event_type: GateEventType,
-    recorded_by_user_id: int,
+    recorded_by_user_id: Optional[int],
     device: Optional[AuthorizedDevice] = None,
     device_timestamp: Optional[datetime] = None,
     client_event_id: Optional[str] = None,

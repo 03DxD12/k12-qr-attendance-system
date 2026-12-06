@@ -5,7 +5,10 @@ import type { UserRole } from '@/types'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', redirect: '/login' },
+    {
+      path: '/',
+      component: () => import('@/pages/HomePage.vue'),
+    },
     {
       path: '/login',
       component: () => import('@/pages/auth/LoginPage.vue'),
