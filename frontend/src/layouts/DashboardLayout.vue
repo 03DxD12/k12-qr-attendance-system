@@ -18,7 +18,7 @@ import {
 } from 'lucide-vue-next'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { apiRequest } from '@/services/api'
+import { apiRequest, IS_STATIC_PREVIEW } from '@/services/api'
 import { useAuthStore } from '@/stores/auth'
 
 interface NotificationItem {
@@ -302,6 +302,12 @@ async function handleLogout() {
       </header>
 
       <main class="flex-1 p-4 sm:p-6 lg:p-8">
+        <div
+          v-if="IS_STATIC_PREVIEW"
+          class="max-w-7xl mx-auto mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-800"
+        >
+          <strong>GitHub Pages Static Preview (Demo Mode):</strong> Running with sample data. For live database &amp; API operations, run locally or set <code>VITE_API_BASE_URL</code>.
+        </div>
         <div class="max-w-7xl mx-auto">
           <slot />
         </div>

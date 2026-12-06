@@ -2,6 +2,7 @@
 import { QrCode, ShieldCheck, Clock, Users } from 'lucide-vue-next'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { IS_STATIC_PREVIEW } from '@/services/api'
 import { getHomeRouteForRole, useAuthStore } from '@/stores/auth'
 
 const auth = useAuthStore()
@@ -137,7 +138,27 @@ async function handleSubmit() {
           </button>
         </form>
 
-        <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+        <div class="mt-6 pt-5 border-t border-slate-100 text-center space-y-3">
+          <div v-if="IS_STATIC_PREVIEW" class="rounded-lg bg-amber-50 border border-amber-200 p-3 text-left text-xs text-amber-900 space-y-1.5">
+            <p class="font-semibold">GitHub Pages Demo Accounts:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                v-for="[u, p, label] in [
+                  ['admin', 'AdminPass123!', 'Admin'],
+                  ['teacher_demo', 'TeacherPass123!', 'Teacher'],
+                  ['gate_demo', 'GatePass123!', 'Gate'],
+                  ['student_demo', 'StudentPass123!', 'Student'],
+                  ['parent_demo', 'ParentPass123!', 'Parent'],
+                ]"
+                :key="u"
+                type="button"
+                class="rounded bg-white border border-amber-300 px-2 py-1 text-[11px] font-medium hover:bg-amber-100"
+                @click="usernameOrEmail = u; password = p"
+              >
+                {{ label }}
+              </button>
+            </div>
+          </div>
           <p class="text-xs text-slate-600">
             New student, teacher, or guardian?
             <router-link to="/register" class="font-semibold text-indigo-600 hover:text-indigo-700">

@@ -1,4 +1,8 @@
-const API_BASE = '/api/v1'
+import { handlePagesDemoRequest } from './pagesDemoFallback'
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1'
+export const IS_STATIC_PREVIEW =
+  import.meta.env.VITE_GITHUB_PAGES === 'true' && !import.meta.env.VITE_API_BASE_URL
 
 export class ApiError extends Error {
   status: number
@@ -12,6 +16,10 @@ export class ApiError extends Error {
 }
 
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (IS_STATIC_PREVIEW) {
+    return handlePagesDemoRequest<T>(path, options)
+  }
+
   const headers = new Headers(options.headers || {})
   if (!(options.body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
@@ -44,4 +52,3 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
 
   return (await response.json()) as T
 }
-
