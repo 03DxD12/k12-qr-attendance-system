@@ -4,3 +4,4 @@ Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$root\backend
 Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$root\frontend'; npm run dev -- --port 5173"
 Start-Sleep -Seconds 2
 Start-Process "http://localhost:5173"
+
