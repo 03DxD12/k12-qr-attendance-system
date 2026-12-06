@@ -252,3 +252,4 @@ async function handleScan(payload: string) {
     </main>
   </div>
 </template>
+
