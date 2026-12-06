@@ -72,7 +72,7 @@ const chartData = computed(() => {
           </router-link>
           <router-link
             to="/attendance"
-            class="rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+            class="rounded-lg bg-[#0f5c4d] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0b463b]"
           >
             Open Gate Scanner
           </router-link>

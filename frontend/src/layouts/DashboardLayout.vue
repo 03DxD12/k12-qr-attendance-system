@@ -134,23 +134,23 @@ async function handleLogout() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#f8fafc] flex flex-col lg:flex-row">
+  <div class="min-h-screen bg-[#f7f8f5] flex flex-col lg:flex-row">
     <!-- Sidebar -->
     <aside
       aria-label="Primary Navigation"
       :class="[
-        'fixed inset-y-0 left-0 z-40 w-64 bg-slate-950 text-slate-100 flex flex-col border-r border-slate-800/80 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 shrink-0',
+        'fixed inset-y-0 left-0 z-40 w-64 bg-[#141917] text-stone-100 flex flex-col border-r border-stone-800 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 shrink-0',
         mobileOpen ? 'translate-x-0' : '-translate-x-full',
       ]"
     >
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800/80">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-stone-800">
         <div class="flex items-center gap-2.5">
-          <div class="h-8 w-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white">
+          <div class="h-8 w-8 rounded-lg bg-[#0f5c4d] flex items-center justify-center text-white">
             <QrCode class="h-4 w-4" />
           </div>
           <div>
             <p class="text-sm font-semibold tracking-tight text-white leading-none">K-12 Attendance</p>
-            <p class="text-[11px] text-slate-400 mt-1">QR Operations Platform</p>
+            <p class="text-[11px] text-stone-400 mt-1">QR Operations Ledger</p>
           </div>
         </div>
         <button
@@ -172,8 +172,8 @@ async function handleLogout() {
           class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors"
           :class="
             route.path === item.to
-              ? 'bg-indigo-600 text-white'
-              : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+              ? 'bg-[#0f5c4d] text-white'
+              : 'text-stone-300 hover:bg-stone-800/70 hover:text-white'
           "
           @click="mobileOpen = false"
         >
@@ -260,7 +260,7 @@ async function handleLogout() {
 
             <div
               v-if="notifOpen"
-              class="absolute right-0 mt-2 w-80 rounded-xl bg-white border border-slate-200 shadow-lg z-50 overflow-hidden"
+              class="origin-top-right absolute right-0 mt-2 w-80 rounded-xl bg-white border border-[#e2e5dd] shadow-lg z-50 overflow-hidden"
             >
               <div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-800">Notifications</span>

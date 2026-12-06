@@ -102,10 +102,9 @@ async function submitCorrection() {
           class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col items-center text-center space-y-4"
         >
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Digital Student ID</p>
-            <h2 class="text-lg font-bold text-slate-900 mt-1">{{ qrMeta.full_name }}</h2>
-            <p class="text-xs font-mono text-slate-500 tabular-nums">{{ qrMeta.student_number }}</p>
-            <p class="text-xs text-slate-600 mt-0.5">{{ qrMeta.grade_level }} {{ qrMeta.section }}</p>
+            <h2 class="text-lg font-bold text-[#141917]">{{ qrMeta.full_name }}</h2>
+            <p class="text-xs font-mono text-[#525c57] tabular-nums mt-0.5">{{ qrMeta.student_number }}</p>
+            <p class="text-xs text-[#525c57] mt-0.5">{{ qrMeta.grade_level }} {{ qrMeta.section }}</p>
           </div>
 
           <img
