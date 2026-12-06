@@ -1,14 +1,9 @@
-import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import { getHomeRouteForRole, useAuthStore } from '@/stores/auth'
 import type { UserRole } from '@/types'
 
-const history =
-  import.meta.env.VITE_GITHUB_PAGES === 'true'
-    ? createWebHashHistory()
-    : createWebHistory()
-
 const router = createRouter({
-  history,
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', redirect: '/login' },
     {
