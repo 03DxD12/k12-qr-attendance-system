@@ -129,3 +129,4 @@ def test_school_setup_enrollment_transfer_and_qr_lifecycle(client, db_session):
     with pytest.raises(HTTPException) as exc2:
         resolve_qr_student(db_session, tok2)
     assert exc2.value.status_code == 403
+

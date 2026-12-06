@@ -393,3 +393,4 @@ def list_session_records(
         )
         for r in rows
     ]
+

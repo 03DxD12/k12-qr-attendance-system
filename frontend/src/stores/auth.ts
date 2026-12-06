@@ -61,3 +61,4 @@ export const useAuthStore = defineStore('auth', () => {
 
   return { user, initialized, loading, fetchMe, login, logout }
 })
+

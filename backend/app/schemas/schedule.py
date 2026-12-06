@@ -47,3 +47,4 @@ class ScheduleCreate(BaseModel):
 class ScheduleItem(ScheduleCreate):
     id: int
     is_active: bool
+

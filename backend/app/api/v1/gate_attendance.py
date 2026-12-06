@@ -215,3 +215,4 @@ def get_today_gate_attendance(
             for s in summaries
         ],
     }
+

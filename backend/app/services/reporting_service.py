@@ -112,3 +112,4 @@ def export_rows_pdf(rows: list[dict], title: str = "K-12 Attendance Report") -> 
     elements.append(table)
     doc.build(elements)
     return buf.getvalue()
+

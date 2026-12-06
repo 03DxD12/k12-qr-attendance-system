@@ -259,3 +259,4 @@ def get_today_gate_stats(db: Session, target_date: Optional[date] = None) -> dic
         "incomplete": incomplete,
         "early_departure": early_dep,
     }
+

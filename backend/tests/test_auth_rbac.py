@@ -141,3 +141,4 @@ def test_student_registration_and_suspension(client, db_session):
     _login(client, "superadmin", "AdminPass123!")
     assert client.post(f"/api/v1/admin/users/{stud_user_id}/suspend").status_code == 200
     assert _login(client, "juandelacruz", "StudentPass123!").status_code == 403
+

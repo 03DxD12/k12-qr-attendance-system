@@ -38,3 +38,4 @@ const badgeClass = computed(() => {
     {{ status.replace(/_/g, ' ') }}
   </span>
 </template>
+

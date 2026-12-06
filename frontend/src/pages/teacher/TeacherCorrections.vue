@@ -88,3 +88,4 @@ async function review(id: number, action: 'approve' | 'reject') {
     </div>
   </DashboardLayout>
 </template>
+

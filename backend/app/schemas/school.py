@@ -120,3 +120,4 @@ class TeacherListItem(BaseModel):
     employee_number: str
     full_name: str
     is_adviser: bool
+

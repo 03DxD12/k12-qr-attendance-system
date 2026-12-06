@@ -176,3 +176,4 @@ async function generateQR(studentId: number) {
     </div>
   </DashboardLayout>
 </template>
+

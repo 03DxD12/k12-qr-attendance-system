@@ -63,3 +63,4 @@ class RegistrationResponse(BaseModel):
     message: str
     user_id: int
     status: AccountStatus
+

@@ -77,3 +77,4 @@ class ParentLinkItem(BaseModel):
 class SettingItem(BaseModel):
     setting_key: str
     setting_value: str
+

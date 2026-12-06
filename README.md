@@ -64,3 +64,4 @@ npm run build
 4. Provision the initial Super Admin securely (do not run the demo seeder in production).
 5. Serve behind an **HTTPS** reverse proxy (Nginx / Caddy / Cloudflare) so camera QR scanning (`html5-qrcode`) and `Secure` HTTP-only cookies work on mobile and desktop browsers.
 6. Schedule automated encrypted PostgreSQL backups (`pg_dump`) and enforce data retention policies aligned with **RA 10173 (Data Privacy Act of 2012)**.
+

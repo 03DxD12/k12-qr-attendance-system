@@ -249,3 +249,4 @@ def export_attendance_report(
             headers={"Content-Disposition": 'attachment; filename="attendance_report.pdf"'},
         )
     raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Unsupported export format")
+

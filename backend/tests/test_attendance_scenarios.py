@@ -597,3 +597,4 @@ def test_offline_sync_idempotency_and_concurrent_scans(client, db_session):
 
     assert codes.count(200) == 1
     assert codes.count(409) == 3
+

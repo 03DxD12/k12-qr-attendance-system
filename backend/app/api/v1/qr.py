@@ -190,3 +190,4 @@ def get_student_qr_history(
         .all()
     )
     return [QRHistoryItem.model_validate(r, from_attributes=True) for r in rows]
+

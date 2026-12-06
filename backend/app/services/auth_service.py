@@ -285,3 +285,4 @@ def register_parent(db: Session, payload: ParentRegisterRequest) -> User:
     db.commit()
     db.refresh(user)
     return user
+

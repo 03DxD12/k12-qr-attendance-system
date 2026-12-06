@@ -731,3 +731,4 @@ def get_student_photo(
     if not path.exists():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Photo file missing")
     return FileResponse(path)
+

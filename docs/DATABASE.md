@@ -18,3 +18,4 @@
 - **Schedules & Policies**: `attendance_policies`, `schedules`
 - **QR & Attendance**: `student_qr_codes`, `attendance_events`, `daily_attendance_summaries`, `attendance_sessions`, `classroom_attendance_records`, `correction_requests`
 - **System & Compliance**: `notifications`, `audit_logs`, `system_settings`
+

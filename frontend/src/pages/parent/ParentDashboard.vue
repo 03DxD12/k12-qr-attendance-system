@@ -89,3 +89,4 @@ async function viewChild(studentId: number) {
     </div>
   </DashboardLayout>
 </template>
+

@@ -118,3 +118,4 @@ def register_parent_endpoint(
         user_id=user.id,
         status=user.status,
     )
+

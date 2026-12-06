@@ -48,3 +48,4 @@ def mark_notification_read(
     n.read_at = utcnow()
     db.commit()
     return {"message": "Marked as read"}
+

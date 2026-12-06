@@ -94,3 +94,4 @@ def get_optional_authorized_device(
     device.last_seen_at = utcnow()
     db.flush()
     return device
+

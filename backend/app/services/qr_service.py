@@ -155,3 +155,4 @@ def render_qr_png_bytes(qr_record: StudentQRCode) -> bytes:
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
+

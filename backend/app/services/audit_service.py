@@ -30,3 +30,4 @@ def log_audit(
     )
     db.add(entry)
     return entry
+

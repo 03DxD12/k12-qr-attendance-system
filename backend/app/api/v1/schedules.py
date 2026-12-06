@@ -104,3 +104,4 @@ def deactivate_schedule(
     )
     db.commit()
     return {"message": "Schedule deactivated"}
+
